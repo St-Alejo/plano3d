@@ -18,5 +18,5 @@ const start = () =>
   )
 
 // demo sin servidor (Vercel): la API la contesta el navegador con la copia de `public/demo-api`
-if (import.meta.env.VITE_DEMO === '1') void import('./demo/install').then(start)
+if (String(import.meta.env.VITE_DEMO ?? '').trim() === '1') void import('./demo/install').then(start)
 else start()
