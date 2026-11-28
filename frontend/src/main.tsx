@@ -10,8 +10,13 @@ try {
   document.documentElement.dataset.theme = 'light'
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const start = () =>
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+
+// demo sin servidor (Vercel): la API la contesta el navegador con la copia de `public/demo-api`
+if (import.meta.env.VITE_DEMO === '1') void import('./demo/install').then(start)
+else start()
